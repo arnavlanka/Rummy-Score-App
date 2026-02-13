@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Burnham Indoor Sports Club - Phani's App</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1 class="title">Burnham Indoor Sports Club - Phani's App</h1>
+    <div class="subtitle">Date/Time: <span id="datetime"></span> | Rules: Target: 200 pts (OUT if >200) | Drop: 24 pts</div>
+  </header>
+
+  <div class="controls">
+    <label class="pc-label">Players:
+      <select id="playerCount" onchange="setPlayerCount(parseInt(this.value,10))">
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+        <option value="7" selected>7</option>
+      </select>
+    </label>
+    <button onclick="clearNames()">Clear Names</button>
+    <button onclick="saveSnapshot()">Save Snapshot</button>
+    <button onclick="restoreSnapshot()">Restore Snapshot</button>
+    <button onclick="addTotalsRow()">+ Add Round</button>
+    <button class="danger" onclick="newGame()">New Game</button>
+    <button onclick="exportPDF()">Export PDF / Print</button>
+    <button onclick="share()">Share</button>
+  </div>
+
+  <table id="board" class="scoreboard">
+    <thead id="thead"></thead>
+    <tbody id="tbody"></tbody>
+    <tfoot id="tfoot"></tfoot>
+  </table>
+
+  <section class="notes">
+    <details open>
+      <summary>Notes</summary>
+      <ul>
+        <li><strong>More than 200 = OUT.</strong> All that player's previous scores are shown red and struck until the next round, then they can rejoin.</li>
+        <li><strong>+ Add Round</strong> inserts <em>one</em> Totals row per block (never repeated). If someone was &gt;200, their Totals cell is <em>blank</em>, then a fresh round starts below.</li>
+        <li><strong>Remaining Drops (24)</strong> — unchanged.</li>
+        <li><strong>Pts to Save for Drop (24)</strong> — BODMAS: <code>200 - (RemainingDrops * 24 + total)</code> where <em>total</em> is the <em>accumulated</em> score up to the moment.</li>
+        <li><strong>Rightmost “Total” column</strong> — used only for the <em>Contribution (£) sum</em>.</li>
+      </ul>
+    </details>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

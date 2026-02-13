@@ -1,0 +1,50 @@
+
+:root{
+  --bg: #07182e;
+  --panel: #0e2545;
+  --border: #355;
+  --primary: #4BA3FF;
+  --danger: #FF4A4A;
+  --text: #fff;
+  --warn: #f87171;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Arial, Helvetica, sans-serif;text-align:center;padding:10px}
+.title{margin:6px auto 0;font-size:26px;font-weight:700}
+.subtitle{color:#cbd5e1;margin:6px 0 14px;font-size:14px}
+.controls{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.controls button{padding:6px 10px;font-size:13px;border:none;border-radius:6px;background:var(--primary);color:#001a33;cursor:pointer}
+.controls .danger{background:var(--danger);color:#111}
+.pc-label{font-size:13px;color:#cbd5e1}
+.pc-label select{margin-left:6px;padding:4px 6px;border-radius:6px;border:1px solid #274562;background:#09192f;color:#e6f0ff}
+
+.scoreboard{width:100%;border-collapse:collapse;margin-top:4px}
+th,td{border:1px solid var(--border);padding:6px;text-align:center}
+thead th[contenteditable="true"]{background:#09192f;font-weight:700}
+tr.total-row td{background:#0b1f3a;font-weight:700}
+
+tfoot td{background:var(--panel);font-weight:700}
+.footer-input{width:70px;max-width:20vw;text-align:center;border-radius:6px;border:1px solid #274562;padding:6px;background:#09192f;color:#e6f0ff}
+.right-total{min-width:90px;text-align:right;padding-right:12px}
+
+/* OUT styling */
+.out{color:var(--warn);text-decoration:line-through}
+.out-header{background:#3a0b0b !important;color:#ffd1d1 !important}
+
+.notes{margin-top:10px;text-align:left}
+.notes summary{cursor:pointer;color:#9ecbff}
+.notes ul{margin:8px 0 0 16px}
+
+@media (max-width: 740px){
+  .controls button{flex:0 0 auto}
+  table{display:block;overflow-x:auto;white-space:nowrap}
+}
+
+/* PRINT for Export PDF */
+@media print{
+  body{print-color-adjust:exact;-webkit-print-color-adjust:exact;background:var(--bg);color:var(--text)}
+  .controls,.notes summary{display:none}
+  .scoreboard{page-break-inside:auto}
+  tr{page-break-inside:avoid}
+}
